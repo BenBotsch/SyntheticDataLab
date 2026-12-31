@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "SyntheticDataLab"
+abstract: "Utility, fidelity and disclosure-risk benchmarks for synthetic tabular data and industrial defect augmentation."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/SyntheticDataLab"
+license: MIT

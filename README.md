@@ -1,0 +1,47 @@
+# SyntheticDataLab
+
+**Utility, fidelity and disclosure-risk benchmarks for synthetic tabular data and industrial defect augmentation.**
+
+SyntheticDataLab examines whether additional synthesis pays off when real training data is scarce. Each synthetic variant competes with classical augmentation and simple resampling at the same training budget. The final test always consists of real data.
+
+> **Status.** This repository contains the plan, an example recipe and one analytical query. There is no generator yet, and nothing has been measured.
+
+## First demo
+
+A learning curve shows how much predictive quality on external data results from classical augmentation, simple resampling or generative synthesis. It also shows cases in which additional data does harm. The same interface is used for steel surfaces later.
+
+```mermaid
+flowchart TD
+    A["Separate source data by group"] --> B["Training"]
+    A --> C["Development"]
+    A --> D["Sealed real test"]
+    B --> E["Fit generator"]
+    E --> F["Synthetic sample"]
+    F --> G["Check quality and privacy"]
+    B --> H["Reference training"]
+    G --> I["Training with synthesis"]
+    C --> J["Complete the selection"]
+    H --> J
+    I --> J
+    J --> K["Measure both models"]
+    D --> K
+```
+
+## Limits
+
+Generated data is not anonymous by default, and similarity tests are no formal privacy guarantee. AI4I 2020 is itself synthetic, so it proves nothing about real industrial plants. The generation of a dataset and its publication are two separate decisions.
+
+## Documentation
+
+- [Architecture](docs/architecture/overview.md)
+- [Experiments](docs/research/experiments.md) and [research register](docs/research/register.md)
+- [Data card](DATA_CARD.md)
+- [Backlog](docs/planning/backlog.md) with 4 epics and 18 features
+- [Decisions](docs/adr/README.md)
+- [All documents](docs/README.md)
+
+Contracts, benchmark rules and the roadmap across all repositories live in [ResearchKit](https://github.com/BenBotsch/ResearchKit).
+
+## Licence
+
+The code is available under the [MIT licence](LICENSE). Datasets, models and papers keep their own terms.

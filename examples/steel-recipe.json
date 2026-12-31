@@ -1,0 +1,13 @@
+{
+  "recipe_id": "steel-lowdata-v1",
+  "parent_split": "steel-groups-01/train",
+  "generator": {"name": "patch_composition", "revision": "1.0", "seed": 17},
+  "real_train_count": 120,
+  "synthetic_count": 120,
+  "regime": "additive",
+  "training_steps": 500,
+  "sample_lineage": [
+    {"id": "syn-001", "parents": ["train-17", "train-89"], "mask": "mask-001"}
+  ],
+  "release": "internal_evaluation_only"
+}

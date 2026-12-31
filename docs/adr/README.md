@@ -1,0 +1,9 @@
+# Decisions
+
+A decision is `proposed` until the maintainer accepts it. An accepted decision is replaced by a new record and never rewritten.
+
+| Record | Title | Status |
+|---|---|---|
+| [ADR-001](ADR-001-real-holdout.md) | Real data in every final test | proposed |
+| [ADR-002](ADR-002-generator-access.md) | The generator sees permitted training groups only | proposed |
+| [ADR-003](ADR-003-separate-release.md) | Generation and publication are separate decisions | proposed |
