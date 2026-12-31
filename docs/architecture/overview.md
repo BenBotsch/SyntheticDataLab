@@ -75,7 +75,7 @@ Until ResearchKit releases its packages, the contracts are tried out with local 
 | UtilityTrial | downstream_hash, split, generator_seed, learner_seed, metric | Several learner seeds per generator are possible |
 | ReleaseReview | data_rights, privacy_review, utility_summary, approved_artifacts | No approval through an averaged overall score |
 
-The lineage module in `src/syntheticdatalab/domain/lineage/` implements these checks. The parent check in [partition_control.py](../../examples/partition_control.py) applies to direct transformations. For diffusion models, the fit dataset that was actually observed is recorded and its groups are checked against the permitted list. Grouped time series also need a check of order, data availability and embargo window. The shared records are in the [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md).
+The lineage module in `src/syntheticdatalab/domain/lineage/` implements these checks. The parent check in [partition_control.py](../../examples/partition_control.py) applies to direct transformations. For diffusion models, the fit dataset that was actually observed is recorded and its groups are checked against the permitted list. `DaySplit` checks the order of whole days and their embargo. `domain/demand_split.py` keeps the labels of the final test back, and `domain/preprocessing.py` estimates scaling, categories and imputation on training days only. Grouped forecasts also need a check of order, data availability and embargo window. The shared records are in the [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md).
 
 ## User interface
 

@@ -20,8 +20,15 @@ class Partition:
 
 
 @dataclass(frozen=True)
+class Exclusion:
+    group: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class SplitManifest:
     partitions: tuple[Partition, ...]
+    exclusions: tuple[Exclusion, ...] = ()
 
     @classmethod
     def from_json(cls, data: dict[str, Any]) -> Self:
@@ -29,7 +36,10 @@ class SplitManifest:
         uses.update(item["group"] for item in data["exclusions"])
         if any(count > 1 for count in uses.values()):
             raise ValueError("a group is assigned more than once")
-        return cls(tuple(Partition(name, frozenset(groups)) for name, groups in data["partitions"].items()))
+        return cls(
+            tuple(Partition(name, frozenset(groups)) for name, groups in data["partitions"].items()),
+            tuple(Exclusion(**item) for item in data["exclusions"]),
+        )
 
 
 @dataclass(frozen=True)

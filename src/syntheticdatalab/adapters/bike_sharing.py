@@ -12,6 +12,8 @@ from syntheticdatalab.domain.demand import TARGET, DemandCase, DemandTable
 
 SCHEMA_REV = "bike-sharing-hour@1"
 GROUP_KEY = "dteday"
+# The numbers of these features are codes or positions in a cycle, so their size has no meaning.
+CATEGORICAL = ("season", "mnth", "hr", "weekday", "weathersit")
 
 # Lowest and highest value of each feature according to the description of the source.
 _INTEGERS = {

@@ -2,7 +2,7 @@
 id: SY-01-02
 title: "Time-based split with sealed real test"
 epic: SY-01
-status: ready
+status: review
 priority: p0
 owner: unassigned
 depends_on: [SY-01-01]
@@ -30,8 +30,8 @@ The limits of the epic apply.
 
 ## Acceptance
 
-- [ ] All test dates lie after the training dates
-- [ ] Scaling, categories and imputation are fitted on training data only
+- [x] All test dates lie after the training dates
+- [x] Scaling, categories and imputation are fitted on training data only
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -57,3 +57,10 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Set to ready, because SY-01-01 is done.
+- 2026-12-31: The maintainer declared the task as a retrospective estimate. The scope item on weather for forecasts therefore does not apply.
+- 2026-12-31: Implemented `DaySplit` in `src/syntheticdatalab/domain/lineage/day_split.py`, `split_demand` with the sealed test in `src/syntheticdatalab/domain/demand_split.py` and `fit_preprocessing` in `src/syntheticdatalab/domain/preprocessing.py`. `scripts/freeze_split.py` writes [splits.json](../../../protocols/tabular/v1/splits.json) from the calendar and refuses to overwrite a different file. [protocol.yaml](../../../protocols/tabular/v1/protocol.yaml) is written as JSON, which YAML 1.2 includes, so it can be read without a further package.
+- 2026-12-31: Test report. `python -m unittest discover -s tests` ran 83 tests on Windows with Python 3.12.7. 72 passed and 11 were skipped, because `bb-research-contracts` is not installed. With the source of ResearchKit at `03fd9ef` on `PYTHONPATH`, all 83 passed, including the validation of both protocol files. Both runs used the downloaded source table. CI has not run yet, and the test with the source table is skipped there.
+- 2026-12-31: Counted cases are 12,835 for training, 2,040 for development, 2,168 for the test and 336 in the embargo. No model was trained and no metric was measured.
+- 2026-12-31: Limitations. The seal prevents accidental use only, because the source table is public. The single evaluation of the test is not enforced by code. The test covers one autumn and early winter. The table has no missing values, so the imputation was tested with constructed cases only.
+- 2026-12-31: Effects on ResearchKit. None. The split and the protocol use its existing formats.
+- 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released. The feature stays in review until the maintainer decides on the dates in [ADR-006](../../adr/ADR-006-bike-sharing-time-split.md).

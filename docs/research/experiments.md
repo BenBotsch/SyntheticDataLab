@@ -2,7 +2,7 @@
 
 ## S1 Tables
 
-[UCI Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset) is the real, time-dependent source. The target is for example the number of hourly rentals. `cnt` is the sum of `casual` and `registered`, so both columns and the ID are removed from the inputs. Connected periods stay together and the split follows time. A forecast uses only weather information that was known in time. Otherwise the task is declared as a retrospective estimate.
+[UCI Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset) is the real, time-dependent source. The target is for example the number of hourly rentals. `cnt` is the sum of `casual` and `registered`, so both columns and the ID are removed from the inputs. Connected periods stay together and the split follows time. A forecast uses only weather information that was known in time. Otherwise the task is declared as a retrospective estimate. This applies here according to [ADR-006](../adr/ADR-006-bike-sharing-time-split.md), so no result on this table is a forecast.
 
 [AI4I 2020](https://doi.org/10.24432/C5HS5C) from the existing maintenance project is already synthetic. It suits integration tests and controlled experiments on repeated synthesis. It is no evidence for "train synthetic, test real" on real plants. When Machine Failure is predicted, the single failure types are not used as features.
 
