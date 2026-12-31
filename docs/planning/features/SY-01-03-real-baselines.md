@@ -2,7 +2,7 @@
 id: SY-01-03
 title: "Real baseline and learning curve"
 epic: SY-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [SY-01-02, RK-02-06]
@@ -57,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Set to ready, because SY-01-02 and RK-02-06 are done. The packages of ResearchKit are not released yet. The search budget needs version 2 of the [protocol](../../../protocols/tabular/v1/protocol.yaml).

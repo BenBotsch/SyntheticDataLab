@@ -1,6 +1,6 @@
 # ADR-006 Time split and task of the Bike Sharing table
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -34,4 +34,4 @@ The budget names no limit for training or search. SY-01-03 sets it, which needs 
 
 ## Origin
 
-The maintainer chose the retrospective estimate on 2026-12-31. The dates, the embargo, the categories and the budget were chosen during SY-01-02. The maintainer has not confirmed them yet.
+The maintainer chose the retrospective estimate on 2026-12-31. The dates, the embargo, the categories and the budget were chosen during SY-01-02. The maintainer accepted them on 2026-12-31.

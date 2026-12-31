@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of SyntheticDataLab. The feature files contain scope, acceptance criteria and tests. [SY-01-01](features/SY-01-01-bike-sharing-import.md) and [SY-01-05](features/SY-01-05-partition-leakage.md) are done, and [SY-01-02](features/SY-01-02-time-split.md) waits for the review of its split in [ADR-006](../adr/ADR-006-bike-sharing-time-split.md). [SY-01-04](features/SY-01-04-mini-suite.md) runs their contract tests with the released packages of ResearchKit.
+This file lists all features of SyntheticDataLab. The feature files contain scope, acceptance criteria and tests. [SY-01-01](features/SY-01-01-bike-sharing-import.md), [SY-01-02](features/SY-01-02-time-split.md) and [SY-01-05](features/SY-01-05-partition-leakage.md) are done, so [SY-01-03](features/SY-01-03-real-baselines.md) is ready. [SY-01-04](features/SY-01-04-mini-suite.md) runs the contract tests with the released packages of ResearchKit.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Rows are sorted by ID, and the column of dependencies gives the binding order. [Guide coverage](guide-coverage.md) links each section of the guide to its features. Dependencies between features are binding, and those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -11,8 +11,8 @@ Establish a leak-free reference with real data before any synthesis.
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
 | [SY-01-01](features/SY-01-01-bike-sharing-import.md) | Bike Sharing import with manifest | done | p0 | RK-01-06 |
-| [SY-01-02](features/SY-01-02-time-split.md) | Time-based split with sealed real test | review | p0 | SY-01-01 |
-| [SY-01-03](features/SY-01-03-real-baselines.md) | Real baseline and learning curve | planned | p0 | SY-01-02, RK-02-06 |
+| [SY-01-02](features/SY-01-02-time-split.md) | Time-based split with sealed real test | done | p0 | SY-01-01 |
+| [SY-01-03](features/SY-01-03-real-baselines.md) | Real baseline and learning curve | ready | p0 | SY-01-02, RK-02-06 |
 | [SY-01-04](features/SY-01-04-mini-suite.md) | Offline mini suite as a ResearchKit consumer | planned | p0 | SY-01-03, RK-07-02 |
 | [SY-01-05](features/SY-01-05-partition-leakage.md) | Block leakage across real and synthetic partitions | done | p0 | RK-01-06 |
 

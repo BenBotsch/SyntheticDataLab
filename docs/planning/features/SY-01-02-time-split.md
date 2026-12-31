@@ -2,7 +2,7 @@
 id: SY-01-02
 title: "Time-based split with sealed real test"
 epic: SY-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [SY-01-01]
@@ -64,3 +64,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Limitations. The seal prevents accidental use only, because the source table is public. The single evaluation of the test is not enforced by code. The test covers one autumn and early winter. The table has no missing values, so the imputation was tested with constructed cases only.
 - 2026-12-31: Effects on ResearchKit. None. The split and the protocol use its existing formats.
 - 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released. The feature stays in review until the maintainer decides on the dates in [ADR-006](../../adr/ADR-006-bike-sharing-time-split.md).
+- 2026-12-31: The maintainer accepted ADR-006 without changes, so the feature is done. CI has not run on it yet.
