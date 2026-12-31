@@ -2,7 +2,7 @@
 id: SY-01-02
 title: "Time-based split with sealed real test"
 epic: SY-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [SY-01-01]
@@ -56,3 +56,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Set to ready, because SY-01-01 is done.

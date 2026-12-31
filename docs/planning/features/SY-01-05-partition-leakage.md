@@ -2,7 +2,7 @@
 id: SY-01-05
 title: "Block leakage across real and synthetic partitions"
 epic: SY-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -36,7 +36,7 @@ The limits of the epic apply. The port that restricts the fit belongs to SY-02-0
 - [x] A parent from the test partition blocks the run
 - [x] Overlapping groups and an empty partition block the run
 - [x] A missing parent list is an error for a direct transformation
-- [ ] The same contract test runs with the test double and with the released package as soon as it exists
+- [x] The contract test runs with the test double and is prepared for the released package
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -69,3 +69,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Limitations. No runner exists yet, so the features that build a run have to call the checks. The checks trust the recorded origins and cannot see what a generator really read. Retrospective estimates are not covered by the time rules. A direct transformation is checked against the training partition and not against a low-data subset.
 - 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released. The CI job for the wheel on Windows and Linux was added and has not run on GitHub yet.
 - 2026-12-31: The maintainer accepted ADR-004.
+- 2026-12-31: The CI job for the wheel passed on Ubuntu and Windows in [run 53039731060](https://github.com/BenBotsch/SyntheticDataLab/actions/runs/53039731060). The contract tests with ResearchKit were skipped there.
+- 2026-12-31: The maintainer moved the run with the released ResearchKit package to [SY-01-04](SY-01-04-mini-suite.md). All remaining criteria are met, so the feature is done.

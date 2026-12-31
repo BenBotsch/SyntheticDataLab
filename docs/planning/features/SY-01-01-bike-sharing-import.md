@@ -2,7 +2,7 @@
 id: SY-01-01
 title: "Bike Sharing import with manifest"
 epic: SY-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -33,7 +33,7 @@ The limits of the epic apply.
 
 - [x] The import fails when a target component remains among the features
 - [x] CI needs no download
-- [ ] The same contract test runs with the test double and with the released package as soon as it exists
+- [x] The contract test runs with the test double and is prepared for the released package
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -64,3 +64,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Test report. `python -m unittest discover -s tests` ran 62 tests on Windows with Python 3.12.7. 53 passed and 9 were skipped, because `bb-research-contracts` is not installed. With the source of ResearchKit at `03fd9ef` on `PYTHONPATH`, all 62 passed. Both runs included the import of the downloaded source table with 17,379 cases on 731 days. That test is skipped without the download, so it does not run in CI. The last acceptance criterion stays open until the package is released with RK-07-02.
 - 2026-12-31: Limitations. The licence was read on the page of UCI and not reviewed legally. The terms of the weather source are unknown. Missing hours and the contradictory descriptions are recorded in ADR-005.
 - 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released.
+- 2026-12-31: The CI job for the wheel passed on Ubuntu and Windows in [run 53039731060](https://github.com/BenBotsch/SyntheticDataLab/actions/runs/53039731060). The contract tests with ResearchKit were skipped there.
+- 2026-12-31: The maintainer moved the run with the released ResearchKit package to [SY-01-04](SY-01-04-mini-suite.md). All remaining criteria are met, so the feature is done. ADR-005 is still proposed. A different decision would need a change of the import.
