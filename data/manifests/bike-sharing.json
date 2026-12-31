@@ -1,0 +1,15 @@
+{
+  "id": "bike-sharing",
+  "revision": "2013-12-20",
+  "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+  "source_uri": "doi:10.24432/C5W894",
+  "license_ref": "CC-BY-4.0",
+  "allowed_uses": [
+    "evaluation",
+    "synthesis",
+    "training"
+  ],
+  "sensitivity": "public",
+  "group_key": "dteday",
+  "schema_rev": "bike-sharing-hour@1"
+}

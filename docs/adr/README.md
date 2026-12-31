@@ -8,3 +8,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-002](ADR-002-generator-access.md) | The generator sees permitted training groups only | accepted |
 | [ADR-003](ADR-003-separate-release.md) | Generation and publication are separate decisions | accepted |
 | [ADR-004](ADR-004-lineage-and-time-rules.md) | Rules for lineage and time order | accepted |
+| [ADR-005](ADR-005-bike-sharing-import.md) | Form of the Bike Sharing import | proposed |

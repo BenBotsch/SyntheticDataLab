@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import package_path  # noqa: F401
-import split_double
+import researchkit_double
 
 from syntheticdatalab.domain.lineage import Lineage, Partitions, check_lineage
 
@@ -60,7 +60,7 @@ class SplitContract:
 
 class DoubleTest(SplitContract, unittest.TestCase):
     def read(self, data: dict[str, Any]) -> Any:
-        return split_double.SplitManifest.from_json(data)
+        return researchkit_double.SplitManifest.from_json(data)
 
 
 @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")

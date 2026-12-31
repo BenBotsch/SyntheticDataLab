@@ -1,11 +1,11 @@
-"""Test double for the split manifest of ResearchKit until its packages are released.
+"""Test doubles for the manifests of ResearchKit until its packages are released.
 
-It covers the fields and the group rules that the lineage check relies on. It does
-not verify the digest or the format of the identifiers.
+They cover the fields and rules that this package relies on. They do not verify the
+digest of a split or the format of identifiers, origin and licence.
 """
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from typing import Any, Self
 
 
@@ -30,3 +30,22 @@ class SplitManifest:
         if any(count > 1 for count in uses.values()):
             raise ValueError("a group is assigned more than once")
         return cls(tuple(Partition(name, frozenset(groups)) for name, groups in data["partitions"].items()))
+
+
+@dataclass(frozen=True)
+class DatasetManifest:
+    id: str
+    revision: str
+    sha256: str
+    source_uri: str
+    license_ref: str
+    allowed_uses: frozenset[str]
+    sensitivity: str
+    group_key: str
+    schema_rev: str
+
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Self:
+        if set(data) != {field.name for field in fields(cls)} or not all(data.values()):
+            raise ValueError("a field is missing, unknown or empty")
+        return cls(**{**data, "allowed_uses": frozenset(data["allowed_uses"])})

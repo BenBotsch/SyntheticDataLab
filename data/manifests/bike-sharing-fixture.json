@@ -1,0 +1,13 @@
+{
+  "id": "bike-sharing-fixture",
+  "revision": "1",
+  "sha256": "906042cc335473371d26667f70d89b5f2931a9ad78dc961f7669949b2cb51610",
+  "source_uri": "https://github.com/BenBotsch/SyntheticDataLab",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "testing"
+  ],
+  "sensitivity": "public",
+  "group_key": "dteday",
+  "schema_rev": "bike-sharing-hour@1"
+}

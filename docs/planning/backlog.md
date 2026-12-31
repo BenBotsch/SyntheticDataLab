@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of SyntheticDataLab. The feature files contain scope, acceptance criteria and tests. [SY-01-05](features/SY-01-05-partition-leakage.md) is in review and [SY-01-01](features/SY-01-01-bike-sharing-import.md) is ready, because [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) in ResearchKit is done.
+This file lists all features of SyntheticDataLab. The feature files contain scope, acceptance criteria and tests. [SY-01-01](features/SY-01-01-bike-sharing-import.md) and [SY-01-05](features/SY-01-05-partition-leakage.md) are in review. Their contract tests still have to run with the released packages of ResearchKit.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. Rows are sorted by ID, and the column of dependencies gives the binding order. [Guide coverage](guide-coverage.md) links each section of the guide to its features. Dependencies between features are binding, and those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -10,7 +10,7 @@ Establish a leak-free reference with real data before any synthesis.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [SY-01-01](features/SY-01-01-bike-sharing-import.md) | Bike Sharing import with manifest | ready | p0 | RK-01-06 |
+| [SY-01-01](features/SY-01-01-bike-sharing-import.md) | Bike Sharing import with manifest | review | p0 | RK-01-06 |
 | [SY-01-02](features/SY-01-02-time-split.md) | Time-based split with sealed real test | planned | p0 | SY-01-01 |
 | [SY-01-03](features/SY-01-03-real-baselines.md) | Real baseline and learning curve | planned | p0 | SY-01-02, RK-02-06 |
 | [SY-01-04](features/SY-01-04-mini-suite.md) | Offline mini suite as a ResearchKit consumer | planned | p0 | SY-01-03 |
