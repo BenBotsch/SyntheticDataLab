@@ -65,3 +65,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Effects on ResearchKit. None. The split and the protocol use its existing formats.
 - 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released. The feature stays in review until the maintainer decides on the dates in [ADR-006](../../adr/ADR-006-bike-sharing-time-split.md).
 - 2026-12-31: The maintainer accepted ADR-006 without changes, so the feature is done. CI has not run on it yet.
+- 2026-12-31: CI passed on commit `6473ece` in [run 53046940190](https://github.com/BenBotsch/SyntheticDataLab/actions/runs/53046940190), with the wheel on Ubuntu and Windows. The tests with ResearchKit and the test with the source table were skipped there.
