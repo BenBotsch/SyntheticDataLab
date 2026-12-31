@@ -15,6 +15,7 @@ from typing import Any
 from unittest.mock import patch
 
 import package_path  # noqa: F401
+from researchkit_modules import has_module
 
 from syntheticdatalab.domain.baseline import Predict, Trial, nested_days, search
 from syntheticdatalab.domain.demand import DemandCase, DemandTable
@@ -264,7 +265,7 @@ class FrozenStudyTest(unittest.TestCase):
         self.assertEqual(parts, (12835, 2040, 2168))
         self.assertEqual(len(split.partitions.train), 540)
 
-    @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")
+    @unittest.skipUnless(has_module("bb_contracts.studies"), "the installed ResearchKit has no `studies`")
     def test_files_are_valid(self) -> None:
         from bb_contracts import Protocol
         from bb_contracts.studies import StudyPlan
@@ -296,7 +297,7 @@ class PublishedResultTest(unittest.TestCase):
         self.assertEqual(Counter(trial["run_id"] for trial in trials), dict.fromkeys(runs, study.trials))
         self.assertEqual(sum(trial["selected"] for trial in trials), len(runs))
 
-    @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")
+    @unittest.skipUnless(has_module("bb_contracts.results"), "the installed ResearchKit has no `results`")
     def test_scores_are_valid(self) -> None:
         from bb_contracts import Score
 

@@ -4,8 +4,9 @@ import json
 import runpy
 import sqlite3
 import unittest
-from importlib.util import find_spec
 from pathlib import Path
+
+from researchkit_modules import has_module
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
@@ -37,7 +38,7 @@ class ExampleFilesTest(unittest.TestCase):
         for value in pilot["fixed"].values():
             self.assertIsInstance(value, bool | int | float | str)
 
-    @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")
+    @unittest.skipUnless(has_module("bb_contracts.studies"), "the installed ResearchKit has no `studies`")
     def test_pilot_is_a_valid_study_plan(self) -> None:
         from bb_contracts.studies import StudyPlan
 

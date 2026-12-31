@@ -27,6 +27,14 @@ flowchart TD
     D --> K
 ```
 
+## Mini suite
+
+The mini suite runs one complete comparison on five constructed cases with the released packages of ResearchKit. It needs [uv](https://docs.astral.sh/uv/) and a CPU, but no key and no dataset. Only the installation uses the network. The suite itself blocks it. Its errors have no meaning, because the cases are constructed.
+
+```sh
+uv run --locked --group researchkit python -m unittest discover -s tests -p "test_mini_suite.py" -v
+```
+
 ## Limits
 
 Generated data is not anonymous by default, and similarity tests are no formal privacy guarantee. AI4I 2020 is itself synthetic, so it proves nothing about real industrial plants. The generation of a dataset and its publication are two separate decisions.

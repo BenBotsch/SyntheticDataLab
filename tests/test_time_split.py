@@ -11,6 +11,7 @@ from typing import Any
 
 import package_path  # noqa: F401
 import researchkit_double
+from researchkit_modules import has_module
 
 from syntheticdatalab.adapters.bike_sharing import CATEGORICAL, read_bike_sharing
 from syntheticdatalab.domain.demand import DemandCase, DemandTable
@@ -217,6 +218,7 @@ class ResearchKitTest(FrozenProtocolContract, unittest.TestCase):
 
         return SplitManifest.from_json(data)
 
+    @unittest.skipUnless(has_module("bb_contracts.specs"), "the installed ResearchKit has no `specs`")
     def test_protocol_is_valid(self) -> None:
         from bb_contracts import Protocol
 

@@ -12,6 +12,10 @@ dependencies = []
 # Models of the baseline study. The domain and its tests run without them.
 baselines = ["catboost>=1.2.10,<2", "scikit-learn>=1.10,<2"]
 
+[dependency-groups]
+# Released contracts and statistics for the contract tests. The package itself never imports them.
+researchkit = ["bb-research-bench>=0.1.0,<0.2", "bb-research-contracts>=0.1.0,<0.2"]
+
 [project.urls]
 Repository = "https://github.com/BenBotsch/SyntheticDataLab"
 

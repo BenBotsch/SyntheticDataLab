@@ -41,10 +41,11 @@ jobs:
       - run: uv lock --check
       - run: uv build --wheel
       - run: uv venv --no-project --python 3.12 .venv
-      # The models come from the lockfile with their digests, the package only from the wheel.
-      - run: uv export --quiet --locked --extra baselines --no-emit-project --output-file .venv/requirements.txt
+      # Models and ResearchKit come from the lockfile with their digests, the package only from the wheel.
+      - run: uv export --quiet --locked --extra baselines --group researchkit --no-emit-project --output-file .venv/requirements.txt
       - run: uv pip install --python .venv --require-hashes -r .venv/requirements.txt
       - run: uv pip install --python .venv --no-index --no-deps dist/*.whl
-      - name: Check that the wheel is imported
-        run: uv run --no-project python -c "import syntheticdatalab as s; assert 'site-packages' in s.__file__, s.__file__"
+      # The contract tests are skipped without ResearchKit, so a missing package has to fail here.
+      - name: Check that the installed packages are imported
+        run: uv run --no-project python -c "import bb_bench, bb_contracts, syntheticdatalab as s; f = [m.__file__ for m in (s, bb_bench, bb_contracts)]; assert all('site-packages' in p for p in f), f"
       - run: uv run --no-project python -m unittest discover -s tests
