@@ -1,6 +1,6 @@
 # ADR-004 Rules for lineage and time order
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ The time rules describe forecasts. A retrospective estimate may use inputs that 
 
 ## Origin
 
-The checks come from sections 2 and 7 of the [repository guide](../source/SyntheticDataLab.md). The details were chosen during SY-01-05. The maintainer has not confirmed them yet.
+The checks come from sections 2 and 7 of the [repository guide](../source/SyntheticDataLab.md). The details were chosen during SY-01-05. The maintainer accepted them on 2026-12-31.
