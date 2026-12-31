@@ -66,3 +66,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Definition of done. Baselines, results, model terms, memory limits, cancellation and migration do not apply, because nothing is trained, measured or released.
 - 2026-12-31: The CI job for the wheel passed on Ubuntu and Windows in [run 53039731060](https://github.com/BenBotsch/SyntheticDataLab/actions/runs/53039731060). The contract tests with ResearchKit were skipped there.
 - 2026-12-31: The maintainer moved the run with the released ResearchKit package to [SY-01-04](SY-01-04-mini-suite.md). All remaining criteria are met, so the feature is done. ADR-005 is still proposed. A different decision would need a change of the import.
+- 2026-12-31: The maintainer accepted ADR-005 without changes.

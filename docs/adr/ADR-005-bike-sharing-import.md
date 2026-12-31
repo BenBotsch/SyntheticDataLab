@@ -1,6 +1,6 @@
 # ADR-005 Form of the Bike Sharing import
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -30,4 +30,4 @@ The weather values were taken from freemeteo.com by the authors. They describe t
 
 ## Origin
 
-The removal of the columns comes from chapter 9 of the guide. The other details were chosen during SY-01-01. The maintainer has not confirmed them yet.
+The removal of the columns comes from chapter 9 of the guide. The other details were chosen during SY-01-01. The maintainer accepted them on 2026-12-31.
