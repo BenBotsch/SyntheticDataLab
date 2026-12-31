@@ -25,6 +25,7 @@ Measure a classical and a neural generator.
 - Total variation distance over the union of all categories including a category for missing values
 - Quantile deviations, Wasserstein or KS distance for continuous values
 - Correlations and conditional errors by time and rare class, reported separately
+- Adapter for SDMetrics Diagnostics behind a port for the formal quality checks
 
 ## Not in scope
 
@@ -60,3 +61,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the distribution measures.
+- 2026-12-31: Added the SDMetrics adapter.

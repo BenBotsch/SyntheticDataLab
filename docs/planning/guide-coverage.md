@@ -28,6 +28,7 @@ This file shows where each section of the [repository guide](../source/Synthetic
 | 5 Updates and register fields | [Register process](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/research/register-process.md), [register](../research/register.md) | none |
 | 6 Operating profiles, threat model, CI and recovery | [ResearchKit operations](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md) | RK-03, RK-05 |
 | 7 Epics | [Backlog](backlog.md) | SY-01 to SY-04 |
+| 7 Test doubles until ResearchKit is released | [Architecture](../architecture/overview.md#modules) | SY-01-01, SY-01-05 |
 | 7 First issue | [SY-01-05](features/SY-01-05-partition-leakage.md) | SY-01-05 |
 | 7 Instruction for coding agents | [AGENTS.md](../../AGENTS.md) | none |
 | 7 Definition of done | [Definition of done](definition-of-done.md) | all |
@@ -45,6 +46,8 @@ The repository keeps its current state in each case. The maintainer decides whet
 | Generators | `src/syntheticdatalab/adapters/` | `plugins/baseline/` and `plugins/candidate/` in SY-02 and SY-03 |
 | Export use case | `application/export_report.py` | `application/export.py` in SY-04-02, which exports datasets and not reports |
 | Workflow files | `ci.yml`, `benchmark.yml`, `release.yml` | `checks.yml` |
+| Python examples | Copied by hand into `demo.py` and run with Python 3.12 | `examples/partition_control.py`, checked by `tests/test_examples.py` |
+| Module of the first issue | `recipe` | `domain/lineage/` in SY-01-05, because the module table assigns the parent check to `lineage` |
 | Backlog folder | `docs/backlog/` | `docs/planning/` |
 | State of ResearchKit | RK-01, RK-02 and RK-04 are planned | The backlog of ResearchKit is authoritative |
 

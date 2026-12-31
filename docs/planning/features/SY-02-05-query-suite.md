@@ -23,6 +23,7 @@ Test whether grouped analyses give the same answer on synthetic data.
 - Query in `examples/demand_by_hour.sql`
 - Weighted absolute difference of means, largest error and missing groups
 - Weights from the reference distribution and shares instead of raw counts
+- Adapter for DuckDB behind a port, which runs the query separately on both tables
 
 ## Not in scope
 
@@ -55,3 +56,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Added the DuckDB adapter.

@@ -25,6 +25,7 @@ Stop a run when a group or a parent of a synthetic item crosses the partitions.
 - For purely generative methods, check of the groups in the observed fit dataset against the permitted groups
 - For grouped time series, check of order, data availability and embargo window
 - Reuse of the `SplitManifest` of ResearchKit, which already rejects a group in two partitions
+- Local test doubles for the ResearchKit contracts until the packages are released
 
 ## Not in scope
 
@@ -35,6 +36,7 @@ The limits of the epic apply. The port that restricts the fit belongs to SY-02-0
 - [ ] A parent from the test partition blocks the run
 - [ ] Overlapping groups and an empty partition block the run
 - [ ] A missing parent list is an error for a direct transformation
+- [ ] The same contract test runs with the test double and with the released package as soon as it exists
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -55,9 +57,10 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Sections 2 and 7](../../source/SyntheticDataLab.md) of the repository guide, which proposes this feature as the first issue. [partition_control.py](../../../examples/partition_control.py) contains its reference example.
+[Sections 2 and 7](../../source/SyntheticDataLab.md) of the repository guide, which proposes this feature as the first issue. [partition_control.py](../../../examples/partition_control.py) contains its reference example. The guide assigns the module `recipe` and the labels `type:feature`, `scope:syntheticdatalab` and `priority:high`. The labels are a proposal and were not created on GitHub.
 
 ## History
 
 - 2026-12-31: Created from the repository guide. No implementation and no measurement yet.
 - 2026-12-31: Set to ready, because RK-01-06 is done. The first release of the ResearchKit packages, RK-07-02, is still in progress.
+- 2026-12-31: Added the rule of the guide for test doubles until ResearchKit is released. Added the labels that the guide proposes.

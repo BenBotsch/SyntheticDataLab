@@ -54,9 +54,15 @@ SyntheticDataLab/
   research/{papers/,hypotheses/,ablations/,findings/}
   tests/{unit/,contracts/,integration/,regression/,e2e/}
   reports/{figures/,tables/,limitations.md}
+  docs/{architecture/,adr/,examples/,backlog/}
+  .github/workflows/{ci.yml,benchmark.yml,release.yml}
+  pyproject.toml, uv.lock, README.md, AGENTS.md
+  MODEL_CARD.md, DATA_CARD.md, CITATION.cff, SECURITY.md, LICENSE
 ```
 
-The repository uses the ResearchKit packages for contracts, bench and testkit first. Artifacts, uncertainty and integrations are optional. It has its own lockfile and installs published wheels instead of relative paths. A new strategy needs an approved entry point, an immutable ID, a version and a contract test. The design patterns are described in [ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md).
+The repository uses the ResearchKit packages for contracts, bench and testkit first. Artifacts, uncertainty and integrations are optional. It has its own lockfile and installs published wheels instead of relative paths. A new strategy needs an approved entry point, an immutable ID, a version and a contract test. Shared interfaces are Python `Protocol` classes with typed inputs and results, and no import path comes from user text.
+
+Until ResearchKit releases its packages, the contracts are tried out with local test doubles. The interfaces are checked against the double and the released package. A changed contract runs through a mini suite in each affected consumer before it is approved. The design patterns are described in [ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md).
 
 ## Records
 

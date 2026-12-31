@@ -35,6 +35,7 @@ The limits of the epic apply.
 
 - [ ] A generator that requests another partition is stopped
 - [ ] Repairs are counted and never hidden
+- [ ] Each sample records the seed configuration, so an identical configuration is recognisable
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -42,6 +43,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `fit_scope_enforced`
 - `invalid_rows_counted`
+- `seed_configuration_recorded`
 
 ## Expected artifacts
 
@@ -60,3 +62,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the violation record, the lineage of generative methods and the dependency on SY-01-05.
+- 2026-12-31: Added the contract test for the seed configuration.

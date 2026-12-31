@@ -36,6 +36,7 @@ The limits of the epic apply.
 - [ ] Claims about saved data limit the access of the generator to real data as well
 - [ ] Only the absolute difference is reported when the reference error is zero
 - [ ] A gain for a single downstream model is stated as specific to that model
+- [ ] The real test set has the same digest before and after each evaluation
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -44,6 +45,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `constant_total`
 - `equal_steps`
 - `zero_reference_error`
+- `real_test_unchanged`
 
 ## Expected artifacts
 
@@ -62,3 +64,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the relative gain, the rules for its interpretation and the dependency on the pilot.
+- 2026-12-31: Added the contract test for the real test set.
