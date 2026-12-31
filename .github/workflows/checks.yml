@@ -41,7 +41,10 @@ jobs:
       - run: uv lock --check
       - run: uv build --wheel
       - run: uv venv --no-project --python 3.12 .venv
-      - run: uv pip install --python .venv --no-index dist/*.whl
+      # The models come from the lockfile with their digests, the package only from the wheel.
+      - run: uv export --quiet --locked --extra baselines --no-emit-project --output-file .venv/requirements.txt
+      - run: uv pip install --python .venv --require-hashes -r .venv/requirements.txt
+      - run: uv pip install --python .venv --no-index --no-deps dist/*.whl
       - name: Check that the wheel is imported
         run: uv run --no-project python -c "import syntheticdatalab as s; assert 'site-packages' in s.__file__, s.__file__"
       - run: uv run --no-project python -m unittest discover -s tests

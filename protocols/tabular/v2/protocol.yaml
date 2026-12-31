@@ -1,0 +1,33 @@
+{
+  "id": "synthetic.demand",
+  "version": 2,
+  "task": "Retrospective estimate of the hourly rentals from calendar values and the observed weather. It is not a forecast.",
+  "input_schema": "bike-sharing-hour@1",
+  "label_schema": "hourly-rentals@1",
+  "metric_specs": [
+    {
+      "name": "real_test_mae",
+      "version": 1,
+      "unit": "1",
+      "direction": "lower",
+      "population": "All hours of the sealed test partition that exist in the source table.",
+      "aggregation": "mean",
+      "missing_policy": "undefined"
+    }
+  ],
+  "budget": {
+    "search_trials": {
+      "value": 20,
+      "unit": "1"
+    },
+    "test_evaluations": {
+      "value": 1,
+      "unit": "1"
+    }
+  },
+  "stop_rules": [
+    "Stop when a fit reads a day outside the training partition.",
+    "Stop when a synthetic case enters the development or the test partition.",
+    "Stop when a model gets another number of search trials than the budget names."
+  ]
+}

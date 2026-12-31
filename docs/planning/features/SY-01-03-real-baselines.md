@@ -2,7 +2,7 @@
 id: SY-01-03
 title: "Real baseline and learning curve"
 epic: SY-01
-status: ready
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [SY-01-02, RK-02-06]

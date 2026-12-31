@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "study_id": "trtr-baseline",
+  "protocol": "synthetic.demand@2",
+  "dataset": "bike-sharing@1",
+  "split": "bike-sharing-time@1",
+  "variants": [
+    {
+      "id": "ridge-d027",
+      "model": "ridge@1",
+      "train_days": 27
+    },
+    {
+      "id": "ridge-d054",
+      "model": "ridge@1",
+      "train_days": 54
+    },
+    {
+      "id": "ridge-d135",
+      "model": "ridge@1",
+      "train_days": 135
+    },
+    {
+      "id": "ridge-d270",
+      "model": "ridge@1",
+      "train_days": 270
+    },
+    {
+      "id": "ridge-d540",
+      "model": "ridge@1",
+      "train_days": 540
+    },
+    {
+      "id": "catboost-d027",
+      "model": "catboost@1",
+      "train_days": 27
+    },
+    {
+      "id": "catboost-d054",
+      "model": "catboost@1",
+      "train_days": 54
+    },
+    {
+      "id": "catboost-d135",
+      "model": "catboost@1",
+      "train_days": 135
+    },
+    {
+      "id": "catboost-d270",
+      "model": "catboost@1",
+      "train_days": 270
+    },
+    {
+      "id": "catboost-d540",
+      "model": "catboost@1",
+      "train_days": 540
+    }
+  ],
+  "fixed": {
+    "bootstrap_block_days": 7,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 0
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "primary": "real_test_mae@1",
+  "resampling_unit": "dteday",
+  "failure_policy": "undefined",
+  "network": "disabled"
+}

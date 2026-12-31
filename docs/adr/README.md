@@ -10,3 +10,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-004](ADR-004-lineage-and-time-rules.md) | Rules for lineage and time order | accepted |
 | [ADR-005](ADR-005-bike-sharing-import.md) | Form of the Bike Sharing import | accepted |
 | [ADR-006](ADR-006-bike-sharing-time-split.md) | Time split and task of the Bike Sharing table | accepted |
+| [ADR-007](ADR-007-real-baseline-study.md) | Study of the real baselines | accepted |
