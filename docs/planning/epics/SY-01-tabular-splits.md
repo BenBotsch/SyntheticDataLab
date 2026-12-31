@@ -34,6 +34,7 @@ AI4I 2020 is itself synthetic and proves nothing about real industrial plants.
 | [SY-01-02](../features/SY-01-02-time-split.md) | Time-based split with sealed real test | [SY-01-01](../features/SY-01-01-bike-sharing-import.md) |
 | [SY-01-03](../features/SY-01-03-real-baselines.md) | Real baseline and learning curve | [SY-01-02](../features/SY-01-02-time-split.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) |
 | [SY-01-04](../features/SY-01-04-mini-suite.md) | Offline mini suite as a ResearchKit consumer | [SY-01-03](../features/SY-01-03-real-baselines.md) |
+| [SY-01-05](../features/SY-01-05-partition-leakage.md) | Block leakage across real and synthetic partitions | [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) |
 
 ## Source
 

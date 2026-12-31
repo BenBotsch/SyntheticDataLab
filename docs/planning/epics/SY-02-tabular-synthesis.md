@@ -30,12 +30,15 @@ No claim of anonymity or differential privacy.
 
 | Feature | Title | Depends on |
 |---|---|---|
-| [SY-02-01](../features/SY-02-01-generator-port.md) | Generator port with constraint adapter | [SY-01-04](../features/SY-01-04-mini-suite.md) |
+| [SY-02-01](../features/SY-02-01-generator-port.md) | Generator port with constraint adapter | [SY-01-04](../features/SY-01-04-mini-suite.md), [SY-01-05](../features/SY-01-05-partition-leakage.md) |
 | [SY-02-02](../features/SY-02-02-weak-controls.md) | Independent marginals and bootstrap | [SY-02-01](../features/SY-02-01-generator-port.md) |
 | [SY-02-03](../features/SY-02-03-copula-and-ctgan.md) | Gaussian copula and CTGAN | [SY-02-02](../features/SY-02-02-weak-controls.md) |
-| [SY-02-04](../features/SY-02-04-replacement-and-addition.md) | TSTR, replacement and addition studies | [SY-02-03](../features/SY-02-03-copula-and-ctgan.md) |
+| [SY-02-04](../features/SY-02-04-replacement-and-addition.md) | TSTR, replacement and addition studies | [SY-02-03](../features/SY-02-03-copula-and-ctgan.md), [SY-02-08](../features/SY-02-08-low-data-pilot.md) |
 | [SY-02-05](../features/SY-02-05-query-suite.md) | Analytical query comparison | [SY-02-03](../features/SY-02-03-copula-and-ctgan.md) |
 | [SY-02-06](../features/SY-02-06-learning-curve-demo.md) | Demo of the learning curve with synthesis | [SY-02-04](../features/SY-02-04-replacement-and-addition.md) |
+| [SY-02-07](../features/SY-02-07-recipe-and-budget.md) | Recipe and budget records checked before the fit | [SY-02-01](../features/SY-02-01-generator-port.md) |
+| [SY-02-08](../features/SY-02-08-low-data-pilot.md) | Low-data pilot with measured compute budget | [SY-02-03](../features/SY-02-03-copula-and-ctgan.md), [SY-02-07](../features/SY-02-07-recipe-and-budget.md) |
+| [SY-02-09](../features/SY-02-09-later-generators.md) | TVAE and diffusion generators for mixed tables | [SY-02-04](../features/SY-02-04-replacement-and-addition.md) |
 
 ## Source
 

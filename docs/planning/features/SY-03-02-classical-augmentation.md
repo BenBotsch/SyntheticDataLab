@@ -31,6 +31,7 @@ The limits of the epic apply.
 
 - [ ] Resampling uses the same number of training steps
 - [ ] Recall per class is reported
+- [ ] A better average with a worse rare class leads to no general recommendation
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -54,3 +55,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the rule for rare classes.

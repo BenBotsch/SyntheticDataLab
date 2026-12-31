@@ -5,7 +5,7 @@ epic: SY-02
 status: planned
 priority: p0
 owner: unassigned
-depends_on: [SY-01-04]
+depends_on: [SY-01-04, SY-01-05]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -24,6 +24,8 @@ Compare generators behind one interface.
 - Checks for categories, integers, allowed values and dependencies
 - Count of invalid rows before and after repair
 - Lineage of each sample
+- Violation with rule ID, severity, sample reference, stage and disposition
+- Reference to the training manifest instead of invented parents for purely generative methods
 
 ## Not in scope
 
@@ -48,6 +50,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [SY-01-04](SY-01-04-mini-suite.md) Offline mini suite as a ResearchKit consumer
+- [SY-01-05](SY-01-05-partition-leakage.md) Block leakage across real and synthetic partitions
 
 ## Source
 
@@ -56,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the violation record, the lineage of generative methods and the dependency on SY-01-05.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "study_id": "sy-pilot-001",
+  "protocol": "synthetic.demand@1",
+  "dataset": "syntheticdatalab-fixtures@1",
+  "split": "time_block@1",
+  "group_key": "time_block",
+  "variants": [
+    {"id": "real_resample", "revision": "1"},
+    {"id": "copula_mix", "revision": "1"}
+  ],
+  "primary": "real_test_mae@1",
+  "direction": "min",
+  "seeds": [17, 29, 43],
+  "network": "disabled",
+  "fixed": {
+    "target": "cnt",
+    "optimizer_steps": 500,
+    "excluded_features": ["instant", "casual", "registered"]
+  }
+}

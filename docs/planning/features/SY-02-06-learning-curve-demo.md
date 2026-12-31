@@ -31,6 +31,8 @@ The limits of the epic apply.
 
 - [ ] The demo runs on a CPU from a fresh clone
 - [ ] Each point shows seeds and interval
+- [ ] Each point expands to distribution error, utility and reason of the release decision
+- [ ] The controls for the real amount and the synthetic addition are separate
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -54,3 +56,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the details per point.

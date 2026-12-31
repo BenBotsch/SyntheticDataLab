@@ -31,6 +31,7 @@ The limits of the epic apply.
 
 - [ ] No Python class crosses the repository boundary
 - [ ] The receiver refuses the data in development and test partitions
+- [ ] The receiver consumes the product through a signed manifest
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -53,3 +54,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the signed manifest.

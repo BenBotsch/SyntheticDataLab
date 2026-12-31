@@ -22,6 +22,7 @@ Compose defects with documented masks and parents.
 
 - Recipe as in `examples/steel-recipe.json`
 - Control group with the same processing but without a defect
+- Origin and quality of the masks if segmentation is measured
 
 ## Not in scope
 
@@ -31,6 +32,7 @@ The limits of the epic apply.
 
 - [ ] Each image names its parents and its mask
 - [ ] The control group reveals artefacts such as hard mask edges
+- [ ] Self-supervised learning with CutPaste is reported separately from supervised defect classification
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -55,3 +57,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the separation of the learning tasks and the mask quality.

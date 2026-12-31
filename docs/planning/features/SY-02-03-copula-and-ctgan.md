@@ -22,6 +22,9 @@ Measure a classical and a neural generator.
 
 - Gaussian copula and CTGAN first, TVAE, TabDDPM and TabSyn as later candidates
 - Validity and distribution metrics per generator
+- Total variation distance over the union of all categories including a category for missing values
+- Quantile deviations, Wasserstein or KS distance for continuous values
+- Correlations and conditional errors by time and rare class, reported separately
 
 ## Not in scope
 
@@ -38,6 +41,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `seed_separation`
 - `no_test_metric_filter`
+- `missing_category_counted`
 
 ## Expected artifacts
 
@@ -55,3 +59,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the distribution measures.

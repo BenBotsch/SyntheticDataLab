@@ -5,7 +5,7 @@ epic: SY-02
 status: planned
 priority: p0
 owner: unassigned
-depends_on: [SY-02-03]
+depends_on: [SY-02-03, SY-02-08]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -24,6 +24,7 @@ Separate the usefulness, the replaceability and the additional value of syntheti
 - Replacement with 0, 25, 50, 75 and 100 percent synthetic data at a constant total
 - Addition of 0, 0.5, 1 and 2 times the real amount
 - Repetition of real data at equal steps as control
+- Relative gain against resampling as defined in the [experiments](../../research/experiments.md#measures)
 
 ## Not in scope
 
@@ -33,6 +34,8 @@ The limits of the epic apply.
 
 - [ ] The report also shows cases in which additional data harms
 - [ ] Claims about saved data limit the access of the generator to real data as well
+- [ ] Only the absolute difference is reported when the reference error is zero
+- [ ] A gain for a single downstream model is stated as specific to that model
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,6 +43,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `constant_total`
 - `equal_steps`
+- `zero_reference_error`
 
 ## Expected artifacts
 
@@ -48,6 +52,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [SY-02-03](SY-02-03-copula-and-ctgan.md) Gaussian copula and CTGAN
+- [SY-02-08](SY-02-08-low-data-pilot.md) Low-data pilot with measured compute budget
 
 ## Source
 
@@ -56,3 +61,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the relative gain, the rules for its interpretation and the dependency on the pilot.

@@ -2,7 +2,7 @@
 id: SY-01-01
 title: "Bike Sharing import with manifest"
 epic: SY-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -56,3 +56,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Set to ready, because RK-01-06 is done. The first release of the ResearchKit packages, RK-07-02, is still in progress.

@@ -22,6 +22,7 @@ Export only permitted, documented and reviewed artifacts.
 
 - Check of licence, copies, generator revision and approval
 - Fallback that publishes recipe, constructed fixtures and aggregated results
+- ReleaseReview with data rights, privacy review, utility summary and approved artifacts
 
 ## Not in scope
 
@@ -32,6 +33,8 @@ The limits of the epic apply.
 - [ ] An unresolved licence blocks the export
 - [ ] A copied record blocks the export
 - [ ] Each file carries origin, generator revision and limits of use
+- [ ] No approval is based on an averaged overall score
+- [ ] Good model quality does not lift a block caused by unresolved rights
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,6 +43,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `unresolved_license_blocks`
 - `copy_blocks`
 - `approval_bound_to_digest`
+- `no_average_score_approval`
 
 ## Expected artifacts
 
@@ -56,3 +60,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Extended from the [repository guide](../../source/SyntheticDataLab.md). Added the release review and its rules.

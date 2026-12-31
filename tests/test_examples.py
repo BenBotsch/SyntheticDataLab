@@ -1,6 +1,7 @@
-"""Checks for the example recipe and the analytical query."""
+"""Checks for the files in the examples folder."""
 
 import json
+import runpy
 import sqlite3
 import unittest
 from pathlib import Path
@@ -22,6 +23,32 @@ class ExampleFilesTest(unittest.TestCase):
         db.executemany("INSERT INTO demand VALUES (?,?,?,?)", [(1, 0, 8, 10), (1, 0, 8, 20), (1, 1, 8, 5)])
         rows = db.execute((EXAMPLES / "demand_by_hour.sql").read_text(encoding="utf-8")).fetchall()
         self.assertEqual(rows, [(1, 0, 8, 2, 15.0), (1, 1, 8, 1, 5.0)])
+
+    def test_pilot_excludes_target_components(self) -> None:
+        study = json.loads((EXAMPLES / "sy-pilot-001.json").read_text(encoding="utf-8"))
+        self.assertLessEqual({"instant", "casual", "registered"}, set(study["fixed"]["excluded_features"]))
+        self.assertEqual(study["fixed"]["target"], "cnt")
+
+    def test_partition_control_blocks_leakage(self) -> None:
+        check_split = runpy.run_path(str(EXAMPLES / "partition_control.py"))["check_split"]
+        parts = {"train": {"u", "v"}, "dev": {"w"}, "test": {"z"}}
+        check_split(parts, [{"u", "v"}])
+        cases = [
+            (parts, [{"u", "z"}], "invalid parents"),
+            (parts, [set()], "invalid parents"),
+            ({**parts, "dev": {"u"}}, [], "group leakage"),
+            ({**parts, "test": set()}, [], "missing partition"),
+        ]
+        for partitions, parents, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                check_split(partitions, parents)
+
+    def test_total_variation_distance(self) -> None:
+        tv = runpy.run_path(str(EXAMPLES / "partition_control.py"))["tv"]
+        self.assertEqual(tv("aaab", "aabb"), 0.25)
+        self.assertEqual(tv(["a", None], ["a", "a"]), 0.5)
+        with self.assertRaisesRegex(ValueError, "empty"):
+            tv([], ["a"])
 
 
 if __name__ == "__main__":

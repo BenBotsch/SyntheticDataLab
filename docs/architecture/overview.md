@@ -8,7 +8,72 @@ SyntheticDataLab is a modular monolith. The domain knows source groups, recipes,
 - The sample for the downstream baseline corresponds to the permitted real amount.
 - A test metric never becomes a filter for generation.
 - A constraint adapter checks categories, integers, allowed values and dependencies. Invalid rows are counted before and after repair.
-- Each synthetic item names its parents, its recipe and the revision of its generator. [steel-recipe.json](../../examples/steel-recipe.json) shows the format.
+- Each synthetic item names its parents or its training manifest, its recipe and the revision of its generator. [steel-recipe.json](../../examples/steel-recipe.json) shows the format.
+
+## Dependencies
+
+SurfaceDefectInspection provides image models and PredictiveMaintenanceMLOps provides an integration path. The domain is independent of user interface, databases, model vendors and network. The arrows show dependencies.
+
+```mermaid
+flowchart TD
+    UI["React or CLI"] --> UC["Use cases"]
+    UC --> DOM["Domain of SyntheticDataLab"]
+    UC --> PORT["Domain ports"]
+    IMP["Adapters and strategies"] --> PORT
+    BOOT["Composition root"] --> IMP
+    BOOT --> UC
+    UC --> RK["ResearchKit contracts"]
+    RUN["Benchmark runner"] --> UC
+    RUN --> SC["Separate scorer with references"]
+```
+
+The runner hands immutable predictions to the scorer only after completion. The model process has no access to the hidden references.
+
+## Modules
+
+| Module | Interface | First contract test |
+|---|---|---|
+| `recipe` | `RecipeValidator.check` | The training budget is checked before the fit |
+| `lineage` | `Lineage.validate` | A test group is blocked as a parent |
+| `generator` | `Synthesizer.sample` | An identical seed configuration is documented |
+| `utility` | `Evaluator.score` | The real test set stays unchanged |
+
+The names are planning decisions. The guide proposes this layout, and a folder is created only by the feature that fills it. [Guide coverage](../planning/guide-coverage.md#differences-between-the-guide-and-this-repository) lists where the planned features use other paths.
+
+```text
+SyntheticDataLab/
+  apps/{cli/,api/,web/}
+  src/syntheticdatalab/
+    domain/{recipe/,lineage/,generator/,utility/}
+    application/{run_case.py,compare.py,export_report.py}
+    ports/
+    adapters/{duckdb/,sdmetrics/,tabdiff/,steel_images/}
+    bootstrap/
+  protocols/synthetic.demand/v1/{protocol.yaml,metrics.yaml,splits.json}
+  data/{manifests/,fixtures/}
+  research/{papers/,hypotheses/,ablations/,findings/}
+  tests/{unit/,contracts/,integration/,regression/,e2e/}
+  reports/{figures/,tables/,limitations.md}
+```
+
+The repository uses the ResearchKit packages for contracts, bench and testkit first. Artifacts, uncertainty and integrations are optional. It has its own lockfile and installs published wheels instead of relative paths. A new strategy needs an approved entry point, an immutable ID, a version and a contract test. The design patterns are described in [ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md).
+
+## Records
+
+| Record | Fields | Invariant |
+|---|---|---|
+| Budget | real_rows_seen, unique_groups, optimizer_steps, fit_seconds | The data access of the generator counts as well |
+| Recipe | generator, revision, seed, constraints, conditioning | No test statistic is a target distribution |
+| Lineage | sample_id, parent_ids, training_manifest, recipe_digest, transformation | Purely generative methods refer to the training manifest instead of invented parents |
+| Violation | rule_id, severity, sample_ref, stage, disposition | Raw errors and repairs are counted separately |
+| UtilityTrial | downstream_hash, split, generator_seed, learner_seed, metric | Several learner seeds per generator are possible |
+| ReleaseReview | data_rights, privacy_review, utility_summary, approved_artifacts | No approval through an averaged overall score |
+
+The parent check in [partition_control.py](../../examples/partition_control.py) applies to direct transformations. For diffusion models, the fit dataset that was actually observed is recorded and its groups are checked against the permitted list. Grouped time series also need a check of order, data availability and embargo window. The shared records are in the [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md).
+
+## User interface
+
+The controls for the real amount and the synthetic addition are separate. Each point expands to distribution error, utility and the reason of the release decision.
 
 ## Four separate quality axes
 
@@ -23,4 +88,4 @@ SyntheticDataLab is a modular monolith. The domain knows source groups, recipes,
 
 ## Release of data
 
-Only permitted, documented and reviewed artifacts are exported. If rights are unclear, only the recipe, constructed fixtures and aggregated results are published. Each file carries its origin, the generator revision and the limits of use. Another lab may use a synthetic data product only through its own explicit import and only in its training partition.
+Only permitted, documented and reviewed artifacts are exported. If rights are unclear, only the recipe, constructed fixtures and aggregated results are published. Each file carries its origin, the generator revision and the limits of use. Another lab may use a synthetic data product only through its own explicit import and only in its training partition. The product is consumed through a signed manifest.
