@@ -1,0 +1,16 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "catboost": "1.2.10",
+    "numpy": "2.6.0",
+    "scikit-learn": "1.10.0"
+  },
+  "search_seconds": 155,
+  "sha256": {
+    "protocols/tabular/v2/protocol.yaml": "5846e7f6a4406a1b9bae8b548397013138472e5c3b935ed6183cb2d88f28dd27",
+    "protocols/tabular/v2/study.json": "e7b58bc5c7d8124b77082b38d4b622d023759315bb38d42272ba7a2704352f45",
+    "protocols/tabular/v1/splits.json": "2b9bd9675c45ee0484597efa8dd37e9979d49a2576a488f589995de8a0d9dd0d",
+    "data/raw/bike-sharing/hour.csv": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f"
+  }
+}

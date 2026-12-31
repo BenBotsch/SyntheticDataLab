@@ -32,6 +32,7 @@ A folder is created by the feature that fills it.
 | Frozen protocols | `protocols/<task>/v1/` |
 | Data manifests and constructed cases | `data/` |
 | Research notes and findings | `research/` |
+| Reports with their result files | `reports/` |
 | Small examples | `examples/` |
 | Planning | `docs/planning/` |
 | Decisions | `docs/adr/` |

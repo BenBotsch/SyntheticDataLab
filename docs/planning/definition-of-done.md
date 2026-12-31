@@ -12,4 +12,4 @@ A feature is done when its own acceptance criteria are met and the following poi
 - [ ] Migration and rollback to the last working version are traceable.
 - [ ] README, architecture diagram, short demo, data card, model card and CITATION.cff are up to date.
 
-There is no model card yet, because no model exists. The first feature that trains or selects a model adds it.
+The [model card](../../MODEL_CARD.md) exists since SY-01-03. A feature that trains or selects another model extends it.

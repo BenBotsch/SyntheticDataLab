@@ -5,6 +5,7 @@ import random
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from collections.abc import Sequence
 from datetime import date, timedelta
 from importlib.util import find_spec
@@ -271,6 +272,36 @@ class FrozenStudyTest(unittest.TestCase):
         for reader, name in ((Protocol, "protocol.yaml"), (StudyPlan, "study.json")):
             data = json.loads((PROTOCOL / name).read_text(encoding="utf-8"))
             self.assertEqual(reader.from_json(data).to_json(), data)
+
+
+class PublishedResultTest(unittest.TestCase):
+    """The report names the values of the result files, and each run has its full budget."""
+
+    def lines(self, name: str) -> list[dict[str, Any]]:
+        text = (run_baselines.RESULTS / name).read_text(encoding="utf-8")
+        return [json.loads(line) for line in text.splitlines()]
+
+    def test_report_matches_the_result_files(self) -> None:
+        report = (ROOT / "reports" / "trtr-baseline.md").read_text(encoding="utf-8")
+        for name, key in (("scores.jsonl", "estimate"), ("comparisons.jsonl", "difference")):
+            for item in self.lines(name):
+                text = f"{item[key]:.1f} ({item['lower']:.1f} to {item['upper']:.1f})"
+                self.assertIn(text, report)
+
+    def test_equal_budget_was_spent(self) -> None:
+        study = run_baselines.read_study()
+        runs = {study.run_id(variant, seed) for variant in study.variants for seed in study.seeds}
+        self.assertEqual({score["run_id"] for score in self.lines("scores.jsonl")}, runs)
+        trials = self.lines("trials.jsonl")
+        self.assertEqual(Counter(trial["run_id"] for trial in trials), dict.fromkeys(runs, study.trials))
+        self.assertEqual(sum(trial["selected"] for trial in trials), len(runs))
+
+    @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")
+    def test_scores_are_valid(self) -> None:
+        from bb_contracts import Score
+
+        for data in self.lines("scores.jsonl"):
+            self.assertEqual(Score.from_json(data).to_json(), data)
 
 
 if __name__ == "__main__":

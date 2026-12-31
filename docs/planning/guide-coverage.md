@@ -41,7 +41,7 @@ The repository keeps its current state in each case. The maintainer decides whet
 | Topic | Guide | Repository |
 |---|---|---|
 | Meaning of SY-01-01 | Block leakage across real and synthetic partitions | Bike Sharing import. IDs never change, so the proposal of the guide became SY-01-05. |
-| Protocol folder | `protocols/synthetic.demand/v1/` | `protocols/tabular/v1/` in SY-01-02 |
+| Protocol folder | `protocols/synthetic.demand/v1/` | `protocols/tabular/v1/` in SY-01-02 and `protocols/tabular/v2/` in SY-01-03 |
 | Constructed data | `data/fixtures/` | `data/synthetic_examples/` in SY-01-01 |
 | Generators | `src/syntheticdatalab/adapters/` | `plugins/baseline/` and `plugins/candidate/` in SY-02 and SY-03 |
 | Export use case | `application/export_report.py` | `application/export.py` in SY-04-02, which exports datasets and not reports |

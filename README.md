@@ -4,7 +4,7 @@
 
 SyntheticDataLab examines whether additional synthesis pays off when real training data is scarce. Each synthetic variant competes with classical augmentation and simple resampling at the same training budget. The final test always consists of real data.
 
-> **Status.** This repository contains the plan, small examples, one analytical query, the import and the frozen time split of the Bike Sharing table and the leakage checks for partitions and synthetic samples. There is no generator yet, and nothing has been measured.
+> **Status.** This repository contains the plan, small examples, one analytical query, the import and the frozen time split of the Bike Sharing table, the leakage checks for partitions and synthetic samples and a first [report](reports/trtr-baseline.md) on two models trained on real data. There is no generator yet, so nothing has been measured on synthetic data.
 
 ## First demo
 
@@ -35,7 +35,8 @@ Generated data is not anonymous by default, and similarity tests are no formal p
 
 - [Architecture](docs/architecture/overview.md)
 - [Experiments](docs/research/experiments.md) and [research register](docs/research/register.md)
-- [Data card](DATA_CARD.md)
+- [Data card](DATA_CARD.md) and [model card](MODEL_CARD.md)
+- [Report on the real baselines](reports/trtr-baseline.md)
 - [Backlog](docs/planning/backlog.md) with 4 epics and 22 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
