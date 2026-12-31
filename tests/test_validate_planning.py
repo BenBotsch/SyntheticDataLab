@@ -30,7 +30,9 @@ class PlanningCheckTest(unittest.TestCase):
 
     def test_missing_feature_file_is_reported(self) -> None:
         self.features[-1].unlink()
-        self.assertTrue(any("backlog and feature files differ" in e for e in check_planning(self.root)))
+        self.assertTrue(
+            any("backlog and feature files differ" in e for e in check_planning(self.root))
+        )
 
     def test_status_drift_is_reported(self) -> None:
         self.replace(self.features[-1], "status: ", "status: cancelled\nprevious: ")

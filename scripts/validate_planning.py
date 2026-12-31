@@ -11,7 +11,16 @@ import re
 import sys
 from pathlib import Path
 
-FEATURE_STATUS = {"idea", "planned", "ready", "in_progress", "blocked", "review", "done", "cancelled"}
+FEATURE_STATUS = {
+    "idea",
+    "planned",
+    "ready",
+    "in_progress",
+    "blocked",
+    "review",
+    "done",
+    "cancelled",
+}
 PRIORITIES = {"p0", "p1", "p2", "p3"}
 PREFIXES = {"RK", "LX", "CL", "DT", "MF", "SY"}
 FIELDS = ("id", "title", "status", "priority", "depends_on", "created_at", "updated_at")
@@ -36,6 +45,12 @@ def parse_frontmatter(path: Path) -> dict[str, object]:
         else:
             meta[key] = json.loads(raw) if raw.startswith('"') else raw
     return meta
+
+
+def dependencies(meta: dict[str, object]) -> list[str]:
+    """Return the dependencies of an item, also when the brackets are missing."""
+    value = meta["depends_on"]
+    return [str(item) for item in value] if isinstance(value, list) else [str(value)]
 
 
 def load(folder: Path, errors: list[str]) -> dict[str, dict[str, object]]:
@@ -71,7 +86,7 @@ def find_cycles(items: dict[str, dict[str, object]]) -> list[str]:
 
     def visit(node: str) -> None:
         state[node] = 1
-        for target in items[node]["depends_on"]:
+        for target in dependencies(items[node]):
             if target not in items:
                 continue
             if state.get(target) == 1:
@@ -100,7 +115,7 @@ def check_planning(root: Path) -> list[str]:
         errors.append(f"several prefixes in one repository: {sorted(own_prefixes)}")
 
     for identifier, meta in {**epics, **features}.items():
-        for target in meta["depends_on"]:
+        for target in dependencies(meta):
             match = ID_PATTERN.fullmatch(target)
             if not match or match[1] not in PREFIXES:
                 errors.append(f"{identifier}: unknown dependency {target}")
@@ -111,23 +126,37 @@ def check_planning(root: Path) -> list[str]:
         if meta.get("epic") not in epics or not identifier.startswith(f"{meta.get('epic')}-"):
             errors.append(f"{identifier}: epic {meta.get('epic')} does not fit")
         if meta["status"] in {"ready", "in_progress", "review", "done"}:
-            for target in meta["depends_on"]:
+            for target in dependencies(meta):
                 if target in features and features[target]["status"] != "done":
                     errors.append(f"{identifier}: {meta['status']} although {target} is not done")
     errors += find_cycles(epics) + find_cycles(features)
+    return errors + check_backlog(planning / "backlog.md", features)
 
-    backlog = (planning / "backlog.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| \[([A-Z]{2}-\d{2}-\d{2})\]\(([^)]+)\) \| (.+?) \| (\w+) \| (\w+) \| (.+?) \|$", backlog, re.M)
+
+def check_backlog(path: Path, features: dict[str, dict[str, object]]) -> list[str]:
+    """Check that the backlog lists every feature once with its current fields."""
+    errors: list[str] = []
+    backlog = path.read_text(encoding="utf-8")
+    rows = re.findall(
+        r"^\| \[([A-Z]{2}-\d{2}-\d{2})\]\(([^)]+)\) \| (.+?) \| (\w+) \| (\w+) \| (.+?) \|$",
+        backlog,
+        re.M,
+    )
     listed = [row[0] for row in rows]
     for identifier in sorted(set(listed) ^ features.keys()):
         errors.append(f"{identifier}: backlog and feature files differ")
     if len(listed) != len(set(listed)):
         errors.append("backlog lists a feature twice")
     for identifier, _, title, status, priority, depends in rows:
-        meta = features.get(identifier)
-        if meta is None:
+        if identifier not in features:
             continue
-        expected = (meta["title"], meta["status"], meta["priority"], ", ".join(meta["depends_on"]) or "none")
+        meta = features[identifier]
+        expected = (
+            meta["title"],
+            meta["status"],
+            meta["priority"],
+            ", ".join(dependencies(meta)) or "none",
+        )
         if (title, status, priority, depends) != expected:
             errors.append(f"{identifier}: backlog row differs from the feature file")
     return errors
