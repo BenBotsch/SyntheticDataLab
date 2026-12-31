@@ -1,0 +1,7 @@
+[
+  {"id": "row-01", "group": "day-01", "predicted_at": "2024-01-01T08:00:00+00:00", "inputs_known_at": "2024-01-01T07:00:00+00:00", "label_known_at": "2024-01-01T09:00:00+00:00"},
+  {"id": "row-02", "group": "day-01", "predicted_at": "2024-01-01T09:00:00+00:00", "inputs_known_at": "2024-01-01T08:00:00+00:00", "label_known_at": "2024-01-01T10:00:00+00:00"},
+  {"id": "row-03", "group": "day-02", "predicted_at": "2024-01-02T08:00:00+00:00", "inputs_known_at": "2024-01-02T07:00:00+00:00", "label_known_at": "2024-01-02T09:00:00+00:00"},
+  {"id": "row-04", "group": "day-04", "predicted_at": "2024-01-04T08:00:00+00:00", "inputs_known_at": "2024-01-04T07:00:00+00:00", "label_known_at": "2024-01-04T09:00:00+00:00"},
+  {"id": "row-05", "group": "day-06", "predicted_at": "2024-01-06T08:00:00+00:00", "inputs_known_at": "2024-01-06T07:00:00+00:00", "label_known_at": "2024-01-06T09:00:00+00:00"}
+]

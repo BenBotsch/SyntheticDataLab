@@ -21,3 +21,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: python3 scripts/validate_planning.py
       - run: python3 -m unittest discover -s tests
+
+  # The tests prefer the installed wheel over `src`, so a file missing in the wheel is found.
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uv lock --check
+      - run: uv build --wheel
+      - run: uv venv --no-project --python 3.12 .venv
+      - run: uv pip install --python .venv --no-index dist/*.whl
+      - name: Check that the wheel is imported
+        run: uv run --no-project python -c "import syntheticdatalab as s; assert 'site-packages' in s.__file__, s.__file__"
+      - run: uv run --no-project python -m unittest discover -s tests

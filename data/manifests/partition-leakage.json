@@ -1,0 +1,13 @@
+{
+  "id": "partition-leakage",
+  "revision": "1",
+  "sha256": "50cebe4a0cf142256513eec09de51244e51073a248531f4320e3af91dbfd7308",
+  "source_uri": "https://github.com/BenBotsch/SyntheticDataLab",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "testing"
+  ],
+  "sensitivity": "public",
+  "group_key": "group",
+  "schema_rev": "timed-case@1"
+}

@@ -12,4 +12,4 @@ python scripts/validate_planning.py
 python -m unittest discover -s tests
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. A second job builds the wheel with [uv](https://docs.astral.sh/uv/), installs it and runs the tests on Ubuntu and Windows.

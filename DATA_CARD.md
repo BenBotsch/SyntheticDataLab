@@ -1,6 +1,6 @@
 # Data card
 
-The repository contains no dataset. `examples/steel-recipe.json` describes a recipe with invented identifiers and contains no image.
+The repository contains no real dataset. `data/synthetic_examples/partition-leakage/` holds five constructed cases for the leakage tests, described by `data/manifests/partition-leakage.json`. `examples/steel-recipe.json` describes a recipe with invented identifiers and contains no image.
 
 | Source | Planned use | Open before use |
 |---|---|---|

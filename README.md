@@ -4,7 +4,7 @@
 
 SyntheticDataLab examines whether additional synthesis pays off when real training data is scarce. Each synthetic variant competes with classical augmentation and simple resampling at the same training budget. The final test always consists of real data.
 
-> **Status.** This repository contains the plan, small examples and one analytical query. There is no generator yet, and nothing has been measured.
+> **Status.** This repository contains the plan, small examples, one analytical query and the leakage checks for partitions and synthetic samples. There is no generator yet, and nothing has been measured.
 
 ## First demo
 

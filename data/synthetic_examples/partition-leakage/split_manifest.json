@@ -1,0 +1,29 @@
+{
+  "id": "partition-leakage-time",
+  "dataset_digest": "50cebe4a0cf142256513eec09de51244e51073a248531f4320e3af91dbfd7308",
+  "method": "time-block@1",
+  "seed": 0,
+  "partitions": {
+    "development": [
+      "day-04"
+    ],
+    "test": [
+      "day-06"
+    ],
+    "train": [
+      "day-01",
+      "day-02"
+    ]
+  },
+  "exclusions": [
+    {
+      "group": "day-03",
+      "reason": "Embargo between train and development."
+    },
+    {
+      "group": "day-05",
+      "reason": "Embargo between development and test."
+    }
+  ],
+  "digest": "f0e7151ab708cb9c4b8993b705302047694ef91b1767362d4600f426bd2d6a9e"
+}
