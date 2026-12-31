@@ -1,6 +1,6 @@
 # ADR-001 Real data in every final test
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ AI4I 2020 cannot serve as the final test for a claim about real plants, because 
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.

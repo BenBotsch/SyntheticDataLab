@@ -1,6 +1,6 @@
 # ADR-003 Generation and publication are separate decisions
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The repository may publish a recipe and aggregated results without the dataset.
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.
