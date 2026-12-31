@@ -4,6 +4,7 @@ import json
 import runpy
 import sqlite3
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
@@ -26,8 +27,22 @@ class ExampleFilesTest(unittest.TestCase):
 
     def test_pilot_excludes_target_components(self) -> None:
         study = json.loads((EXAMPLES / "sy-pilot-001.json").read_text(encoding="utf-8"))
-        self.assertLessEqual({"instant", "casual", "registered"}, set(study["fixed"]["excluded_features"]))
+        self.assertLessEqual({"instant", "casual", "registered"}, set(study["fixed"]["excluded_features"].split(",")))
         self.assertEqual(study["fixed"]["target"], "cnt")
+
+    def test_pilot_has_the_form_of_a_frozen_study(self) -> None:
+        pilot = json.loads((EXAMPLES / "sy-pilot-001.json").read_text(encoding="utf-8"))
+        frozen = json.loads((EXAMPLES.parent / "protocols/tabular/v2/study.json").read_text(encoding="utf-8"))
+        self.assertEqual(pilot.keys(), frozen.keys())
+        for value in pilot["fixed"].values():
+            self.assertIsInstance(value, bool | int | float | str)
+
+    @unittest.skipUnless(find_spec("bb_contracts"), "bb-research-contracts is not installed")
+    def test_pilot_is_a_valid_study_plan(self) -> None:
+        from bb_contracts.studies import StudyPlan
+
+        data = json.loads((EXAMPLES / "sy-pilot-001.json").read_text(encoding="utf-8"))
+        self.assertEqual(StudyPlan.from_json(data).to_json(), data)
 
     def test_partition_control_blocks_leakage(self) -> None:
         check_split = runpy.run_path(str(EXAMPLES / "partition_control.py"))["check_split"]

@@ -58,3 +58,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## History
 
 - 2026-12-31: Created from the repository guide. No implementation and no measurement yet.
+- 2026-12-31: Brought `examples/sy-pilot-001.json` into the form of the ResearchKit study plan. Seeds, variants, steps and excluded features are unchanged, and the references are still symbolic.
